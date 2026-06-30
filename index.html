@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="summer-bg-decoration palm">🌴</div>
+  <div class="summer-bg-decoration sun">☀️</div>
+  <div class="summer-bg-decoration wave">🌊</div>
+
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>🌴 Summer Study Planner 🍉</h1>
+        <p>하늘색 파스텔 톤의 개인 학습 플래너</p>
+      </div>
+      <div class="today-box">
+        <span>오늘 날짜</span>
+        <strong id="todayText">-</strong>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <button class="nav-btn active" data-section="timerSection">⏱ 타이머</button>
+      <button class="nav-btn" data-section="noteSection">📝 학습 노트</button>
+      <button class="nav-btn" data-section="codeSection">💻 코드 노트</button>
+      <button class="nav-btn" data-section="gallerySection">🖼 이미지 갤러리</button>
+    </aside>
+
+    <main class="main">
+      <section id="timerSection" class="content-section active">
+        <div class="section-title">
+          <h2>⏱ 집중 타이머</h2>
+          <p>기본 타이머와 포모도로 타이머를 사용할 수 있습니다.</p>
+        </div>
+
+        <div class="timer-layout">
+          <div class="card timer-card">
+            <div class="timer-mode-tabs">
+              <button id="basicModeBtn" class="mode-btn active">기본 타이머</button>
+              <button id="pomodoroModeBtn" class="mode-btn">포모도로</button>
+            </div>
+
+            <div id="basicTimerControls" class="timer-settings">
+              <label>
+                분
+                <input id="minuteInput" type="number" min="0" max="999" value="25" />
+              </label>
+              <label>
+                초
+                <input id="secondInput" type="number" min="0" max="59" value="0" />
+              </label>
+            </div>
+
+            <div id="pomodoroInfo" class="pomodoro-info hidden">
+              <span id="pomodoroModeLabel">집중 시간</span>
+              <span id="pomodoroRoundLabel">1 / 4 라운드</span>
+            </div>
+
+            <div id="timerDisplay" class="timer-display">25:00</div>
+
+            <div class="timer-buttons">
+              <button id="startTimerBtn">시작</button>
+              <button id="pauseTimerBtn" class="secondary-btn">일시정지</button>
+              <button id="resetTimerBtn" class="danger-btn">초기화</button>
+            </div>
+
+            <div id="pomodoroDots" class="pomodoro-dots hidden">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+
+          <div class="card summer-card">
+            <h3>🏖 오늘의 학습 분위기</h3>
+            <p>25분 집중하고 5분 쉬는 흐름으로 가볍게 시작해 보세요.</p>
+            <div class="summer-items">🌴 🍉 🏖 ☀️ 🌊</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="noteSection" class="content-section">
+        <div class="section-title">
+          <h2>📝 학습 노트 및 메모</h2>
+          <p>마크다운으로 공부 내용을 정리하고 미리보기를 확인하세요.</p>
+        </div>
+
+        <div class="editor-grid">
+          <div class="card editor-card">
+            <input id="noteTitle" class="title-input" type="text" placeholder="노트 제목을 입력하세요" />
+            <textarea id="noteContent" class="large-textarea" placeholder="# 오늘 배운 내용&#10;&#10;- 핵심 개념&#10;- 복습할 내용"></textarea>
+            <div class="button-row">
+              <button id="saveNoteBtn">노트 저장</button>
+              <button id="clearNoteBtn" class="secondary-btn">입력 초기화</button>
+            </div>
+          </div>
+
+          <div class="card preview-card">
+            <h3>미리보기</h3>
+            <div id="markdownPreview" class="markdown-preview empty-preview">마크다운 미리보기가 여기에 표시됩니다.</div>
+          </div>
+        </div>
+
+        <div class="card list-card">
+          <h3>저장된 학습 노트</h3>
+          <div id="notesList" class="item-list"></div>
+        </div>
+      </section>
+
+      <section id="codeSection" class="content-section">
+        <div class="section-title">
+          <h2>💻 코드 노트</h2>
+          <p>프로그램 코드는 일반 학습 노트와 분리해서 저장합니다.</p>
+        </div>
+
+        <div class="card editor-card">
+          <div class="code-form-row">
+            <input id="codeTitle" class="title-input" type="text" placeholder="코드 노트 제목" />
+            <select id="codeLanguage">
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="Python">Python</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <textarea id="codeContent" class="code-textarea" placeholder="코드를 입력하세요"></textarea>
+          <div class="button-row">
+            <button id="saveCodeBtn">코드 저장</button>
+            <button id="clearCodeBtn" class="secondary-btn">입력 초기화</button>
+          </div>
+        </div>
+
+        <div class="card list-card">
+          <h3>저장된 코드 노트</h3>
+          <div id="codeList" class="item-list"></div>
+        </div>
+      </section>
+
+      <section id="gallerySection" class="content-section">
+        <div class="section-title">
+          <h2>🖼 이미지 첨부 갤러리</h2>
+          <p>필기 사진, 캡처 이미지, 학습 자료 이미지를 저장하세요.</p>
+        </div>
+
+        <div class="card gallery-form">
+          <input id="imageTitle" class="title-input" type="text" placeholder="이미지 제목" />
+          <input id="imageInput" type="file" accept="image/*" />
+          <button id="addImageBtn">이미지 추가</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="statusText">모든 데이터는 이 브라우저의 localStorage에 저장됩니다.</span>
+    </footer>
+  </div>
+
+  <div id="imageModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModalBtn" class="modal-close">×</button>
+      <h3 id="modalTitle">이미지</h3>
+      <img id="modalImage" src="" alt="첨부 이미지 크게 보기" />
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
